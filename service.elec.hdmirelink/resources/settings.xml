@@ -1,0 +1,6 @@
+<settings>
+ <setting id="auto" type="bool" label="自動恢復 HDMI" default="true"/>
+ <setting id="delay" type="number" label="連線穩定等待秒數 (3–20)" default="6"/>
+ <setting id="retry" type="bool" label="未成功時最多重試一次" default="false"/>
+ <setting id="debug" type="bool" label="詳細診斷日誌" default="false"/>
+</settings>

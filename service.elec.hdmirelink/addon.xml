@@ -1,0 +1,13 @@
+<addon id="service.elec.hdmirelink" version="1.0.2" name="ELEC HDMI Relink" provider-name="JK0666">
+ <requires><import addon="xbmc.python" version="3.0.0"/></requires>
+ <extension point="xbmc.service" library="service.py"/>
+ <extension point="xbmc.python.script" library="manual.py"><provides>executable</provides></extension>
+ <extension point="xbmc.addon.metadata">
+ <summary lang="zh_TW">改善 Intel HDMI 握手後持續黑屏。NUC11 已測試接口，其他機型請自行檢查兼容性。</summary>
+ <summary lang="zh_CN">改善 Intel HDMI 握手后持续黑屏。NUC11 已测试接口，其他机型请自行检查兼容性。</summary>
+ <summary lang="en_GB">Intel HDMI black-screen recovery. Interfaces tested on NUC11. Run the compatibility check on your device.</summary>
+ <description lang="zh_TW">適用於 Intel 顯示的 LibreELEC。NUC11 Hades 已做只讀檢測，未驗證實際黑屏恢復。其他機型請自行執行插件，選擇「兼容性檢查」。需單一 HDMI 輸出、4K 或 1080p 60Hz 桌面、同解像度 24Hz 模式及相容的核心日誌。喚醒、重連及退出播放後自動檢查，播放中不切換。手動重新握手會短暫黑屏。</description>
+ <description lang="zh_CN">适用于 Intel 显示的 LibreELEC。NUC11 Hades 已做只读检测，未验证实际黑屏恢复。其他机型请自行运行插件，选择兼容性检查。需单一 HDMI 输出、4K 或 1080p 60Hz 桌面、同分辨率 24Hz 模式及兼容的内核日志。唤醒、重连及退出播放后自动检查，播放中不切换。手动重新握手会短暂黑屏。</description>
+ <description lang="en_GB">LibreELEC with Intel graphics. Read-only checks on NUC11 Hades. Actual black-screen recovery remains unverified. Run the compatibility check before use. Requires one HDMI display, a 4K or 1080p 60 Hz desktop, matching 24 Hz mode and compatible kernel logs. Monitors wake, reconnect and playback exit. No switching during playback. Manual refresh briefly blanks the screen.</description>
+ <platform>linux</platform></extension>
+</addon>
