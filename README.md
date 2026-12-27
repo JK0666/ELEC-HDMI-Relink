@@ -2,44 +2,15 @@
 
 **v1.0.2 Beta · Intel LibreELEC**
 
-檢查 Intel LibreELEC 在 HDMI 重新握手後持續黑屏的問題。播放期間會略過切換。
+Check for persistent HDMI black screens after a display reconnects or the system wakes. The add-on skips mode changes during playback.
 
-[介紹 · Overview](https://jk0666.github.io/repository.jk0666/ELEC-HDMI-Relink.html) · [插件庫 · Add-ons](https://jk0666.github.io/repository.jk0666/)
+[Overview](https://jk0666.github.io/repository.jk0666/ELEC-HDMI-Relink.html) · [Add-ons](https://jk0666.github.io/repository.jk0666/)
 
-## 下載 · Download
+## Download
 
-**[ELEC HDMI Relink ↓](https://github.com/JK0666/ELEC-HDMI-Relink/releases/download/v1.0.2/service.elec.hdmirelink-1.0.2-Intel-LE.zip)** · [版本說明 · Release notes](https://github.com/JK0666/ELEC-HDMI-Relink/releases/tag/v1.0.2)
+**[ELEC HDMI Relink ↓](https://github.com/JK0666/ELEC-HDMI-Relink/releases/download/v1.0.2/service.elec.hdmirelink-1.0.2-Intel-LE.zip)** · [Release notes](https://github.com/JK0666/ELEC-HDMI-Relink/releases/tag/v1.0.2)
 
-**公開測試版** · NUC11 Hades 僅通過只讀檢查，實際黑屏恢復仍待驗證。  
 **Beta** · Only read-only checks have passed on NUC11 Hades. Recovery remains unverified.
-
-## 使用指南 · Setup
-
-<details open>
-<summary><strong>繁體中文</strong></summary>
-
-插件在待機喚醒、重新連接螢幕和退出播放後檢查輸出，並監察持續的 DRM 顯示錯誤。即使檢測通過，亦無法確認電視或投影機有否顯示畫面。
-
-### 安裝及檢查
-
-
-1. 從 [GitHub Releases](https://github.com/JK0666/ELEC-HDMI-Relink/releases/tag/v1.0.2) 下載 `service.elec.hdmirelink-1.0.2-Intel-LE.zip`。請選用此附件，GitHub 自動產生的 Source code ZIP 無法直接安裝。
-2. 在 Kodi 選擇「附加元件 → 從 ZIP 檔案安裝」，選取下載的插件。已有插件版可使用同一 ID 更新。若偵測到舊版 NUC11 睡眠腳本，插件會停止切換，避免重複觸發。
-3. 停止播放，執行「ELEC HDMI Relink → 兼容性檢查」。此選項只讀取狀態。自動恢復預設開啟，可在設定中關閉。
-4. 如需手動重新握手，請先確認主機處於閒置狀態。切換時畫面會短暫變黑。
-
-### 適用條件
-
-- LibreELEC、Intel 顯示卡、單一已連接 HDMI 螢幕。按接口能力檢查，不限制 CPU 型號。
-- Kodi 使用 DESKTOP，桌面為 3840×2160 或 1920×1080、60 Hz，並提供同解像度的 24 Hz 模式。
-- 需要可讀取的 DRM 狀態、EDID、相容的核心 HDMI 模式紀錄、本機 Kodi JSON-RPC、Python 3、journalctl 和 kodi-send。
-- 1080p、多個不同編號的 Intel 接口僅通過模擬測試。多螢幕、其他顯示卡或無法確認兼容性時不執行切換。
-
-### 恢復方式
-
-持續異常時，插件嘗試切換至同解像度的 24 Hz，再返回原有桌面，核對模式紀錄和輸出狀態。預設等候 6 秒，冷卻 90 秒。重試預設關閉，可選最多重試一次。診斷日誌可在 Kodi 日誌中搜尋 `ELEC-Relink`。
-
-</details>
 
 <details>
 <summary><strong>简体中文</strong></summary>
@@ -64,29 +35,55 @@
 </details>
 
 <details>
-<summary><strong>English</strong></summary>
+<summary><strong>繁體中文</strong></summary>
 
-The add-on checks HDMI output after resume, display reconnection and playback exit. It watches for persistent DRM errors and skips switching during playback. Software cannot verify the actual picture on your TV or projector.
+**公開測試版** · NUC11 Hades 僅通過只讀檢查，實際黑屏恢復仍待驗證。
+
+檢查 Intel LibreELEC 在 HDMI 重新握手後持續黑屏的問題。播放期間會略過切換。
+
+插件在待機喚醒、重新連接螢幕和退出播放後檢查輸出，並監察持續的 DRM 顯示錯誤。即使檢測通過，亦無法確認電視或投影機有否顯示畫面。
+
+### 安裝及檢查
+
+1. 從 [GitHub Releases](https://github.com/JK0666/ELEC-HDMI-Relink/releases/tag/v1.0.2) 下載 `service.elec.hdmirelink-1.0.2-Intel-LE.zip`。請選用此附件，GitHub 自動產生的 Source code ZIP 無法直接安裝。
+2. 在 Kodi 選擇「附加元件 → 從 ZIP 檔案安裝」，選取下載的插件。已有插件版可使用同一 ID 更新。若偵測到舊版 NUC11 睡眠腳本，插件會停止切換，避免重複觸發。
+3. 停止播放，執行「ELEC HDMI Relink → 兼容性檢查」。此選項只讀取狀態。自動恢復預設開啟，可在設定中關閉。
+4. 如需手動重新握手，請先確認主機處於閒置狀態。切換時畫面會短暫變黑。
+
+### 適用條件
+
+- LibreELEC、Intel 顯示卡、單一已連接 HDMI 螢幕。按接口能力檢查，不限制 CPU 型號。
+- Kodi 使用 DESKTOP，桌面為 3840×2160 或 1920×1080、60 Hz，並提供同解像度的 24 Hz 模式。
+- 需要可讀取的 DRM 狀態、EDID、相容的核心 HDMI 模式紀錄、本機 Kodi JSON-RPC、Python 3、journalctl 和 kodi-send。
+- 1080p、多個不同編號的 Intel 接口僅通過模擬測試。多螢幕、其他顯示卡或無法確認兼容性時不執行切換。
+
+### 恢復方式
+
+持續異常時，插件嘗試切換至同解像度的 24 Hz，再返回原有桌面，核對模式紀錄和輸出狀態。預設等候 6 秒，冷卻 90 秒。重試預設關閉，可選最多重試一次。診斷日誌可在 Kodi 日誌中搜尋 `ELEC-Relink`。
+
+</details>
+
+## Setup
+
+The add-on also checks output after playback ends and watches for persistent DRM errors. Software cannot verify the actual picture on your TV or projector.
 
 1. Download the release asset above. GitHub’s automatic source archives cannot be installed directly. Choose **Install from zip file** in Kodi. Existing installations can update under the same ID.
 2. Stop playback and run the read-only compatibility check. Automatic recovery is on by default and can be disabled in settings. The legacy NUC11 sleep script blocks switching to avoid duplicate triggers.
 3. Only run a manual handshake while idle. Expect a brief black screen.
 
-### Requirements
+## Requirements
 
 - LibreELEC, Intel graphics and a single connected HDMI display. The check uses connector capabilities, without restricting CPU models.
 - Kodi DESKTOP at 3840×2160 or 1920×1080, 60 Hz, with 24 Hz available at the same resolution.
 - Readable DRM state and EDID, compatible kernel HDMI mode logs, local Kodi JSON-RPC, Python 3, journalctl and kodi-send.
 - Only simulations cover 1080p and alternative Intel connector numbers. Multiple displays, other GPUs or uncertain compatibility prevent switching.
 
-### Recovery
+## Recovery
 
 For persistent errors, the add-on tries 24 Hz at the same resolution, restores the desktop and checks mode logs and output. The default delay is 6 seconds with a 90-second cooldown. One optional retry is available, disabled by default. Search the Kodi log for `ELEC-Relink`.
 
-</details>
-
 <details>
-<summary><strong>安裝包校驗 · SHA-256</strong></summary>
+<summary><strong>SHA-256 checksum</strong></summary>
 
 ```
 e8d64f15e55b50d67b4ad85d387e62ca71750ec85e3978d25e4f4cd1d348e5d7
@@ -96,6 +93,6 @@ e8d64f15e55b50d67b4ad85d387e62ca71750ec85e3978d25e4f4cd1d348e5d7
 
 ---
 
-[返回插件庫 · All add-ons](https://jk0666.github.io/repository.jk0666/) · [專案首頁 · Profile](https://jk0666.github.io/repository.jk0666/Profile.html)
+[All add-ons](https://jk0666.github.io/repository.jk0666/) · [Project index](https://jk0666.github.io/repository.jk0666/Profile.html)
 
 Maintained by **JK0666**
